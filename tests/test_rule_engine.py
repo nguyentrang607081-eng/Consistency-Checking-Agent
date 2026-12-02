@@ -79,3 +79,14 @@ def test_name_similarity_tiers():
     assert name_similarity(["Domain Entities"], "models")[1] == "synonym"
     s, m = name_similarity(["Payment Processor"], "paymnt_proc")
     assert m == "fuzzy" and s < 0.75
+
+
+def test_reverse_dependency_within_same_layer_is_still_detected():
+    """Cùng layer thì không có layer_violation, nhưng đảo chiều thiết kế vẫn phải bị phát hiện."""
+    rs = RuleSet.model_validate({
+        "layers": [{"name": "application", "components": ["ui", "app"]}]
+    })
+    design = to_design_model(design_graph(NODES, EDGES), rs)
+    v = RuleEngine(rs, design).evaluate("app", "ui")
+    assert v.verdict == "forbidden"
+    assert v.violation_type == "reverse_dependency"

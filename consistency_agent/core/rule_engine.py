@@ -140,12 +140,15 @@ class RuleEngine:
             if g.has_edge(s, t):
                 return Verdict("allowed", None, f"DESIGN:{ps}->{pt}", CLARITY["design_allowed"], None,
                                "Có trong kiến trúc thiết kế.", f"{ps} -> {pt}")
-            if layer_ok:
-                return layer_ok
+            # Kiểm tra chiều cạnh thiết kế trước khi chấp nhận layer_ok.
+            # Hai component cùng layer có thể đảo chiều mà không tạo layer_violation,
+            # nhưng vẫn là reverse_dependency so với kiến trúc đã khai báo.
             if g.has_edge(t, s):
                 return Verdict("forbidden", "reverse_dependency", f"DESIGN:{pt}->{ps}", CLARITY["reverse"], "medium",
                                f"Thiết kế quy định {pt} -> {ps}, nhưng code có chiều ngược lại {ps} -> {pt}.",
                                f"{pt} -> {ps} (một chiều)")
+            if layer_ok:
+                return layer_ok
         elif layer_ok:
             return layer_ok
         # 4. chính sách mặc định

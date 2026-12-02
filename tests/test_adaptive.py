@@ -119,3 +119,25 @@ def test_user_mapping_feedback_confirm_and_reject():
     m = mapping(r3, "payment")
     assert m.status == "confirmed" and m.method == "explicit" and m.confidence == 1.0
     assert not by_type(r3, "uncertain_mapping") or all(f.source_component != "payment" for f in by_type(r3, "uncertain_mapping"))
+
+
+def test_coordinator_threshold_is_not_overridden_by_p7_on_degraded_input():
+    """P1: ngưỡng Coordinator chỉ định có ưu tiên hơn điều chỉnh cục bộ P7."""
+    agent = ConsistencyCheckingAgent(knowledge=False)
+    r = agent.check(
+        design_graph(NODES, EDGES),
+        code_envelope(CODE, status="PARTIAL"),
+        strategy={"confidence_threshold": 0.6},
+    )
+    assert r.strategy.confidence_threshold == 0.6
+    assert any("giữ ngưỡng" in reason for reason in r.strategy.reasons)
+
+
+def test_failed_sca_status_is_preserved_in_cca_report():
+    """Không được biến một lần phân tích code thất bại thành báo cáo PARTIAL."""
+    agent = ConsistencyCheckingAgent(knowledge=False)
+    r = agent.check(
+        design_graph(NODES, EDGES),
+        code_envelope({}, status="FAILED"),
+    )
+    assert r.status == "FAILED"

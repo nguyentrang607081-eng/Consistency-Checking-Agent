@@ -141,9 +141,13 @@ def plan(obs: Observation, ana: Analysis, directive: Optional[StrategyDirective]
         from_coord = True
         reasons.append(f"P1: ngưỡng tin cậy {threshold} do Coordinator chỉ định.")
     if ana.data_quality == "degraded":
-        threshold = min(0.9, round(threshold + 0.1, 2))
-        reasons.append(f"P7: dữ liệu đầu vào kém (SCA={obs.sca_status}, độ tin cậy thiết kế TB="
-                       f"{obs.design_avg_confidence}) -> nâng ngưỡng lên {threshold}.")
+        if directive.confidence_threshold is None:
+            threshold = min(0.9, round(threshold + 0.1, 2))
+            reasons.append(f"P7: dữ liệu đầu vào kém (SCA={obs.sca_status}, độ tin cậy thiết kế TB="
+                           f"{obs.design_avg_confidence}) -> nâng ngưỡng lên {threshold}.")
+        else:
+            reasons.append(f"P7: dữ liệu đầu vào kém (SCA={obs.sca_status}), nhưng giữ ngưỡng "
+                           f"{threshold} do Coordinator chỉ định theo ưu tiên P1.")
 
     # scope
     focus: list[str] = []

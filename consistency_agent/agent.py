@@ -269,7 +269,8 @@ class ConsistencyCheckingAgent:
             code_modules=obs.code_modules, code_dependencies=obs.code_dependencies,
             internal_dependencies=obs.internal_dependencies, unresolved_imports=obs.unresolved_imports,
             llm_calls=s["review_meta"].llm_calls)
-        status = "SUCCESS" if s["code"].status == "SUCCESS" else "PARTIAL"
+        status = ("SUCCESS" if s["code"].status == "SUCCESS" else
+                  "FAILED" if s["code"].status == "FAILED" else "PARTIAL")
         report = ConsistencyReport(
             project_id=ctx.project_id, scan_id=ctx.scan_id, commit_hash=ctx.commit_hash, generated_at=_now(),
             status=status, strategy=s["strategy"], adaptation_trace=s["trace"],

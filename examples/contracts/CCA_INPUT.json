@@ -1,0 +1,353 @@
+{
+  "architecture_graph": {
+    "schema_version": "2.0.0",
+    "graph_id": "ecommerce-arch-v2-demo",
+    "system_name": "ECommerce",
+    "documents": [
+      {
+        "name": "system.puml",
+        "kind": "structured-text",
+        "sha256": "demo-sha256-system-puml",
+        "n_chunks": 1,
+        "n_nodes": 4,
+        "n_edges": 3,
+        "status": "ok"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "web_app",
+        "name": "Web App",
+        "aliases": [
+          "Frontend"
+        ],
+        "type": "ui",
+        "c4_level": "container",
+        "technology": "Python",
+        "description": "Giao diện tiếp nhận yêu cầu của người dùng.",
+        "properties": {
+          "layer": "presentation",
+          "code_paths": [
+            "webapp"
+          ]
+        },
+        "code_refs": [],
+        "sources": [
+          {
+            "doc": "system.puml",
+            "kind": "diagram",
+            "extractor": "plantuml_regex",
+            "chunk_id": "system-puml-001",
+            "line_start": 1,
+            "line_end": 4,
+            "quote": "Web App -> API Gateway",
+            "verified": true,
+            "confidence": 0.99
+          }
+        ],
+        "source": "diagram",
+        "confidence": 0.99,
+        "evidence": "Web App -> API Gateway"
+      },
+      {
+        "id": "api_gateway",
+        "name": "API Gateway",
+        "aliases": [
+          "Gateway"
+        ],
+        "type": "service",
+        "c4_level": "container",
+        "technology": "Python",
+        "description": "Tiếp nhận và định tuyến yêu cầu.",
+        "properties": {
+          "layer": "gateway",
+          "code_paths": [
+            "gateway"
+          ]
+        },
+        "code_refs": [],
+        "sources": [
+          {
+            "doc": "system.puml",
+            "kind": "diagram",
+            "extractor": "plantuml_regex",
+            "chunk_id": "system-puml-001",
+            "line_start": 4,
+            "line_end": 7,
+            "quote": "API Gateway -> Order Service",
+            "verified": true,
+            "confidence": 0.98
+          }
+        ],
+        "source": "diagram",
+        "confidence": 0.98,
+        "evidence": "API Gateway -> Order Service"
+      },
+      {
+        "id": "order_service",
+        "name": "Order Service",
+        "aliases": [
+          "Orders"
+        ],
+        "type": "service",
+        "c4_level": "component",
+        "technology": "Python",
+        "description": "Xử lý nghiệp vụ đơn hàng.",
+        "properties": {
+          "layer": "business",
+          "code_paths": [
+            "orders"
+          ]
+        },
+        "code_refs": [],
+        "sources": [
+          {
+            "doc": "system.puml",
+            "kind": "diagram",
+            "extractor": "plantuml_regex",
+            "chunk_id": "system-puml-001",
+            "line_start": 7,
+            "line_end": 10,
+            "quote": "Order Service",
+            "verified": true,
+            "confidence": 0.98
+          }
+        ],
+        "source": "diagram",
+        "confidence": 0.98,
+        "evidence": "Order Service"
+      },
+      {
+        "id": "order_database",
+        "name": "Order Database",
+        "aliases": [
+          "Orders DB"
+        ],
+        "type": "database",
+        "c4_level": "container",
+        "technology": "PostgreSQL",
+        "description": "Lưu trữ dữ liệu đơn hàng.",
+        "properties": {
+          "layer": "data"
+        },
+        "code_refs": [],
+        "sources": [
+          {
+            "doc": "system.puml",
+            "kind": "diagram",
+            "extractor": "plantuml_regex",
+            "chunk_id": "system-puml-001",
+            "line_start": 10,
+            "line_end": 12,
+            "quote": "Order Service -> Order Database",
+            "verified": true,
+            "confidence": 0.97
+          }
+        ],
+        "source": "diagram",
+        "confidence": 0.97,
+        "evidence": "Order Service -> Order Database"
+      }
+    ],
+    "edges": [
+      {
+        "id": "web_app__api_gateway",
+        "source_id": "web_app",
+        "target_id": "api_gateway",
+        "relationship_type": "sync_call",
+        "protocol": "http",
+        "label": "HTTP request",
+        "sources": [
+          {
+            "doc": "system.puml",
+            "kind": "diagram",
+            "extractor": "plantuml_regex",
+            "line_start": 1,
+            "line_end": 4,
+            "quote": "Web App -> API Gateway",
+            "verified": true,
+            "confidence": 0.99
+          }
+        ],
+        "source": "diagram",
+        "confidence": 0.99
+      },
+      {
+        "id": "api_gateway__order_service",
+        "source_id": "api_gateway",
+        "target_id": "order_service",
+        "relationship_type": "sync_call",
+        "protocol": "http",
+        "label": "Routes order request",
+        "sources": [
+          {
+            "doc": "system.puml",
+            "kind": "diagram",
+            "extractor": "plantuml_regex",
+            "line_start": 4,
+            "line_end": 7,
+            "quote": "API Gateway -> Order Service",
+            "verified": true,
+            "confidence": 0.98
+          }
+        ],
+        "source": "diagram",
+        "confidence": 0.98
+      },
+      {
+        "id": "order_service__order_database",
+        "source_id": "order_service",
+        "target_id": "order_database",
+        "relationship_type": "dependency",
+        "protocol": "sql",
+        "label": "Persists order data",
+        "sources": [
+          {
+            "doc": "system.puml",
+            "kind": "diagram",
+            "extractor": "plantuml_regex",
+            "line_start": 7,
+            "line_end": 12,
+            "quote": "Order Service -> Order Database",
+            "verified": true,
+            "confidence": 0.97
+          }
+        ],
+        "source": "diagram",
+        "confidence": 0.97
+      }
+    ],
+    "conflicts": [],
+    "diagnostics": [],
+    "warnings": []
+  },
+  "code_envelope": {
+    "schema_version": "1.5.0",
+    "project_id": "ecommerce-demo",
+    "run_id": "run-2026-12-09-001",
+    "agent_name": "Source Code Analysis",
+    "status": "SUCCESS",
+    "confidence": 0.95,
+    "evidence": [
+      "src/webapp/views.py",
+      "src/gateway/client.py",
+      "src/orders/service.py",
+      "src/orders/repository.py"
+    ],
+    "payload": {
+      "dependencies": [
+        {
+          "from_module": "views",
+          "to_module": "gateway.client",
+          "dependency_type": "import",
+          "evidence": {
+            "file_path": "src/webapp/views.py",
+            "line_start": 8,
+            "line_end": 8
+          }
+        },
+        {
+          "from_module": "views",
+          "to_module": "orders.repository",
+          "dependency_type": "import",
+          "evidence": {
+            "file_path": "src/webapp/views.py",
+            "line_start": 9,
+            "line_end": 9
+          }
+        },
+        {
+          "from_module": "client",
+          "to_module": "orders.service",
+          "dependency_type": "call",
+          "evidence": {
+            "file_path": "src/gateway/client.py",
+            "line_start": 15,
+            "line_end": 15
+          }
+        },
+        {
+          "from_module": "service",
+          "to_module": "orders.repository",
+          "dependency_type": "import",
+          "evidence": {
+            "file_path": "src/orders/service.py",
+            "line_start": 6,
+            "line_end": 6
+          }
+        }
+      ]
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "rules": {
+    "schema_version": "1.0",
+    "default_policy": "unspecified",
+    "layers": [
+      {
+        "name": "presentation",
+        "components": [
+          "web_app"
+        ]
+      },
+      {
+        "name": "gateway",
+        "components": [
+          "api_gateway"
+        ]
+      },
+      {
+        "name": "business",
+        "components": [
+          "order_service"
+        ]
+      },
+      {
+        "name": "data",
+        "components": [
+          "order_database"
+        ]
+      }
+    ],
+    "layer_policy": "inward",
+    "component_mapping": {
+      "web_app": [
+        "webapp"
+      ],
+      "api_gateway": [
+        "gateway"
+      ],
+      "order_service": [
+        "orders"
+      ]
+    },
+    "derive_rules_from_design": true,
+    "ignore_code_packages": [
+      "main",
+      "scripts"
+    ],
+    "rules": [
+      {
+        "rule_id": "R1",
+        "kind": "forbid",
+        "source": "web_app",
+        "target": "order_service",
+        "severity": "high",
+        "description": "Web App không được phụ thuộc trực tiếp Order Service; phải đi qua API Gateway."
+      }
+    ]
+  },
+  "strategy": {
+    "scope": "auto",
+    "target_modules": [],
+    "confidence_threshold": 0.7,
+    "deep_matching": true,
+    "llm_review": false
+  },
+  "context": {
+    "project_id": "ecommerce-demo",
+    "scan_id": "run-2026-12-09-001",
+    "commit_hash": "abc1234"
+  }
+}

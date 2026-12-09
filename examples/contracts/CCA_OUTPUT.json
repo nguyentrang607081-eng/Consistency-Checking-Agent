@@ -1,0 +1,495 @@
+{
+  "consistency_report": {
+    "schema_version": "1.0.0",
+    "agent_name": "Consistency Checking Agent",
+    "project_id": "ecommerce-demo",
+    "scan_id": "run-2026-12-09-001",
+    "commit_hash": "abc1234",
+    "generated_at": "2026-12-09T08:08:00+00:00",
+    "status": "SUCCESS",
+    "strategy": {
+      "scope": "full",
+      "focus_components": [
+        "web_app",
+        "api_gateway",
+        "order_service"
+      ],
+      "matching_rounds": 3,
+      "deep_matching": true,
+      "confidence_threshold": 0.7,
+      "mapping_accept_threshold": 0.75,
+      "review_mode": "local",
+      "review_scope": "low_confidence",
+      "llm_budget": 0,
+      "reasons": [
+        "Chưa có baseline đủ điều kiện để quét tăng dần.",
+        "Coordinator yêu cầu confidence_threshold = 0.7.",
+        "Bật deep matching theo chỉ thị kiểm tra."
+      ],
+      "source": "agent+coordinator"
+    },
+    "adaptation_trace": [
+      {
+        "phase": "monitor",
+        "detail": {
+          "design_components": 4,
+          "design_edges": 3,
+          "code_modules": 4,
+          "code_dependencies": 4,
+          "sca_status": "SUCCESS",
+          "baseline_found": false
+        }
+      },
+      {
+        "phase": "analyze",
+        "detail": {
+          "size_class": "small",
+          "design_changed": true,
+          "changed_packages": [
+            "webapp",
+            "gateway",
+            "orders"
+          ],
+          "change_ratio": 1,
+          "ambiguity_ratio": 0.1,
+          "data_quality": 0.95
+        }
+      },
+      {
+        "phase": "plan",
+        "detail": {
+          "scope": "full",
+          "deep_matching": true,
+          "confidence_threshold": 0.7
+        }
+      },
+      {
+        "phase": "execute",
+        "detail": {
+          "mapping_status": {
+            "confirmed": 3,
+            "not_applicable": 1
+          },
+          "findings": 1,
+          "carried_over": 0
+        }
+      },
+      {
+        "phase": "knowledge",
+        "detail": {
+          "persisted": true,
+          "auto_mappings_saved": 3,
+          "findings_saved": 1
+        }
+      }
+    ],
+    "mappings": [
+      {
+        "design_id": "web_app",
+        "design_name": "Web App",
+        "design_type": "ui",
+        "code_packages": [
+          "webapp"
+        ],
+        "module_count": 1,
+        "confidence": 0.99,
+        "status": "confirmed",
+        "method": "explicit",
+        "name_score": 1,
+        "structure_score": 0.98,
+        "alternatives": [],
+        "reason": "Khớp với ánh xạ khai báo trong RuleSet."
+      },
+      {
+        "design_id": "api_gateway",
+        "design_name": "API Gateway",
+        "design_type": "service",
+        "code_packages": [
+          "gateway"
+        ],
+        "module_count": 1,
+        "confidence": 0.98,
+        "status": "confirmed",
+        "method": "explicit",
+        "name_score": 1,
+        "structure_score": 0.96,
+        "alternatives": [],
+        "reason": "Khớp với ánh xạ khai báo trong RuleSet."
+      },
+      {
+        "design_id": "order_service",
+        "design_name": "Order Service",
+        "design_type": "service",
+        "code_packages": [
+          "orders"
+        ],
+        "module_count": 2,
+        "confidence": 0.98,
+        "status": "confirmed",
+        "method": "explicit",
+        "name_score": 1,
+        "structure_score": 0.96,
+        "alternatives": [],
+        "reason": "Khớp với ánh xạ khai báo trong RuleSet."
+      },
+      {
+        "design_id": "order_database",
+        "design_name": "Order Database",
+        "design_type": "database",
+        "code_packages": [],
+        "module_count": 0,
+        "confidence": 1,
+        "status": "not_applicable",
+        "method": "not_required_in_code",
+        "name_score": 0,
+        "structure_score": null,
+        "alternatives": [],
+        "reason": "Database là hạ tầng, không yêu cầu package Python tương ứng."
+      }
+    ],
+    "dependencies": [
+      {
+        "source": "web_app",
+        "target": "api_gateway",
+        "reflexion": "convergence",
+        "verdict": "allowed",
+        "rule_id": "DESIGN:web_app->api_gateway",
+        "occurrences": 1,
+        "evidence": [
+          {
+            "file_path": "webapp/views.py",
+            "line_start": 8,
+            "line_end": 8,
+            "statement": "import gateway.client"
+          }
+        ]
+      },
+      {
+        "source": "web_app",
+        "target": "order_service",
+        "reflexion": "divergence",
+        "verdict": "forbidden",
+        "rule_id": "R1",
+        "occurrences": 1,
+        "evidence": [
+          {
+            "file_path": "webapp/views.py",
+            "line_start": 9,
+            "line_end": 9,
+            "statement": "import orders.repository"
+          }
+        ]
+      },
+      {
+        "source": "api_gateway",
+        "target": "order_service",
+        "reflexion": "convergence",
+        "verdict": "allowed",
+        "rule_id": "DESIGN:api_gateway->order_service",
+        "occurrences": 1,
+        "evidence": [
+          {
+            "file_path": "gateway/client.py",
+            "line_start": 15,
+            "line_end": 15,
+            "statement": "call orders.service"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "finding_id": "CCA-0001",
+        "fingerprint": "a21f8b7c9d004312",
+        "violation_type": "forbidden_dependency",
+        "severity": "high",
+        "confidence_score": 0.9,
+        "confidence_breakdown": {
+          "mapping": 0.99,
+          "rule_clarity": 1,
+          "evidence": 0.95,
+          "data_completeness": 0.96,
+          "formula": "mapping * rule_clarity * evidence * data_completeness"
+        },
+        "status": "confirmed",
+        "detected_by": "rule_engine",
+        "rule_id": "R1",
+        "description": "Web App phụ thuộc trực tiếp Order Service, bỏ qua API Gateway.",
+        "source_component": "web_app",
+        "target_component": "order_service",
+        "expected_dependency": "web_app -> api_gateway -> order_service",
+        "actual_dependency": "web_app -> order_service",
+        "file_path": "webapp/views.py",
+        "line_number": 9,
+        "evidence": [
+          {
+            "file_path": "webapp/views.py",
+            "line_start": 9,
+            "line_end": 9,
+            "statement": "import orders.repository"
+          }
+        ],
+        "recommended_action": "Chuyển thao tác truy cập Order Service sang API Gateway.",
+        "carried_over": false,
+        "scenario": "wrong",
+        "scenario_detail": "forbidden_dependency",
+        "llm_review": {
+          "provider": "local-fewshot",
+          "model": "local-knn-fewshot",
+          "is_llm": false,
+          "verdict": "confirm",
+          "scenario": "wrong",
+          "confidence": 0.82,
+          "rationale": "Ví dụ tương tự cho thấy Web App không nên truy cập trực tiếp package nghiệp vụ.",
+          "suggested_fix": "Gọi API Gateway thay vì import trực tiếp orders.repository.",
+          "retrieved_docs": [
+            "architecture_rules.md"
+          ],
+          "cited_docs": [
+            "architecture_rules.md"
+          ],
+          "few_shot_ids": [
+            "forbidden-layer-dependency-01"
+          ],
+          "cached": false,
+          "status_changed": false
+        }
+      }
+    ],
+    "drift": {
+      "design_components": 4,
+      "actual_components": 4,
+      "matched_components": 3,
+      "design_dependencies": 3,
+      "actual_dependencies": 3,
+      "convergences": 2,
+      "divergences": 1,
+      "absences": 1,
+      "component_coverage": 0.75,
+      "dependency_conformance": 0.6667,
+      "dependency_realization": 0.6667,
+      "structural_similarity": 0.6,
+      "drift_score": 0.4,
+      "violation_index": 0.3,
+      "drift_level": "moderate",
+      "previous_drift_score": null,
+      "drift_trend": null,
+      "changed_relations": {
+        "added": [
+          "web_app->order_service"
+        ],
+        "removed": [
+          "order_service->order_database"
+        ]
+      }
+    },
+    "scenario_report": {
+      "verdict": "mismatch",
+      "primary_scenario": "wrong",
+      "scenarios_present": [
+        "match",
+        "wrong",
+        "missing"
+      ],
+      "counts": {
+        "match": 2,
+        "wrong": 1,
+        "missing": 1,
+        "junk": 0,
+        "uncertain": 0
+      },
+      "match": [
+        {
+          "kind": "dependency",
+          "source": "web_app",
+          "target": "api_gateway",
+          "detail": "convergence",
+          "finding_ids": []
+        },
+        {
+          "kind": "dependency",
+          "source": "api_gateway",
+          "target": "order_service",
+          "detail": "convergence",
+          "finding_ids": []
+        }
+      ],
+      "wrong": [
+        {
+          "kind": "dependency",
+          "source": "web_app",
+          "target": "order_service",
+          "detail": "forbidden_dependency",
+          "finding_ids": [
+            "CCA-0001"
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "kind": "dependency",
+          "source": "order_service",
+          "target": "order_database",
+          "detail": "absence",
+          "finding_ids": []
+        }
+      ],
+      "junk": [],
+      "uncertain": [],
+      "match_ratio": 0.5,
+      "summary": "Mã nguồn có một phụ thuộc bị cấm và thiếu một quan hệ được mô tả trong thiết kế.",
+      "summary_by": "template"
+    },
+    "review": {
+      "mode": "local",
+      "provider": "local-fewshot",
+      "model": "local-knn-fewshot",
+      "policy": "advisory",
+      "reviewed": 1,
+      "llm_calls": 0,
+      "cache_hits": 0,
+      "fallbacks": 0,
+      "local_fallback_reviews": 0,
+      "status_changes": 0,
+      "disagreements": 0,
+      "rag_documents": 1,
+      "few_shot_pool": 19,
+      "errors": []
+    },
+    "statistics": {
+      "total_findings": 1,
+      "open_violations": 1,
+      "by_type": {
+        "forbidden_dependency": 1
+      },
+      "by_severity": {
+        "high": 1
+      },
+      "by_status": {
+        "confirmed": 1
+      },
+      "valid_dependencies": 2,
+      "invalid_dependencies": 1,
+      "undetermined_dependencies": 0
+    },
+    "visualization": {
+      "nodes": [
+        {
+          "id": "web_app",
+          "label": "Web App",
+          "kind": "design",
+          "status": "matched",
+          "layer": "presentation"
+        },
+        {
+          "id": "webapp",
+          "label": "webapp",
+          "kind": "code",
+          "status": "matched",
+          "layer": "presentation"
+        },
+        {
+          "id": "api_gateway",
+          "label": "API Gateway",
+          "kind": "design",
+          "status": "matched",
+          "layer": "gateway"
+        },
+        {
+          "id": "order_service",
+          "label": "Order Service",
+          "kind": "design",
+          "status": "matched",
+          "layer": "business"
+        },
+        {
+          "id": "order_database",
+          "label": "Order Database",
+          "kind": "design",
+          "status": "not_applicable",
+          "layer": "data"
+        }
+      ],
+      "edges": [
+        {
+          "source": "web_app",
+          "target": "api_gateway",
+          "reflexion": "convergence",
+          "verdict": "allowed",
+          "weight": 1
+        },
+        {
+          "source": "web_app",
+          "target": "order_service",
+          "reflexion": "divergence",
+          "verdict": "forbidden",
+          "weight": 3
+        },
+        {
+          "source": "api_gateway",
+          "target": "order_service",
+          "reflexion": "convergence",
+          "verdict": "allowed",
+          "weight": 1
+        }
+      ]
+    },
+    "performance": {
+      "total_ms": 84.25,
+      "phase_ms": {
+        "normalize": 2.1,
+        "monitor": 1.8,
+        "analyze": 0.9,
+        "plan": 0.7,
+        "graph_matching": 4.2,
+        "rule_engine_and_drift": 6.1,
+        "execute": 10.8,
+        "review": 45.3,
+        "knowledge": 3.4
+      },
+      "design_nodes": 4,
+      "design_edges": 3,
+      "code_modules": 4,
+      "code_dependencies": 4,
+      "internal_dependencies": 4,
+      "unresolved_imports": 0,
+      "llm_calls": 0
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "coordinator_input": {
+    "context": {
+      "project_id": "ecommerce-demo",
+      "scan_id": "run-2026-12-09-001",
+      "commit_hash": "abc1234",
+      "scan_scope": "full",
+      "scanned_modules": [
+        "web_app",
+        "api_gateway",
+        "order_service"
+      ],
+      "baseline_scan_id": null
+    },
+    "consistency_result": {
+      "drift_score": 0.4,
+      "findings": [
+        {
+          "id": "CCA-0001",
+          "rule_id": "R1",
+          "type": "forbidden_dependency",
+          "severity": "high",
+          "source_component": "web_app",
+          "target_component": "order_service",
+          "file": "webapp/views.py",
+          "line": 9,
+          "evidence": "[forbidden_dependency|wrong|confirmed] Web App phụ thuộc trực tiếp Order Service, bỏ qua API Gateway. | import orders.repository",
+          "confidence": 0.9,
+          "source": "rule_engine"
+        }
+      ],
+      "warnings": [],
+      "errors": []
+    }
+  }
+}
